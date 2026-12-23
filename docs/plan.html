@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 - Gil's 도전 보드</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background: #d9d9d9;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      color: #222;
+    }
+
+    /* 슬라이드 한 장 (16:9 화면 비율) */
+    .slide {
+      position: relative;
+      width: min(960px, 100%);
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 32px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      /* 슬라이드 크기에 맞춰 글자 크기도 같이 줄고 늘어나게 */
+      container-type: inline-size;
+    }
+
+    /* 슬라이드 아래쪽 공통 줄: 사이트 이름과 쪽 번호 */
+    .slide-foot {
+      position: absolute;
+      left: 5cqw;
+      right: 5cqw;
+      bottom: 3cqw;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3cqw;
+      color: #888;
+      border-top: 1px solid #ddd;
+      padding-top: 1cqw;
+    }
+
+    /* 1쪽: 표지 */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 8cqw;
+    }
+
+    .cover::before {
+      /* 왼쪽 세로 색 띠 */
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2cqw;
+      background: #2f4b7c;
+    }
+
+    .tag {
+      align-self: flex-start;
+      padding: 0.4cqw 1.4cqw;
+      border: 2px solid #2f4b7c;
+      color: #2f4b7c;
+      font-size: 1.6cqw;
+      font-weight: bold;
+      letter-spacing: 0.3cqw;
+    }
+
+    .cover h1 {
+      margin: 2cqw 0 1cqw;
+      font-size: 5.5cqw;
+      color: #1d2b44;
+    }
+
+    .cover .meta {
+      margin: 0;
+      font-size: 1.8cqw;
+      color: #666;
+    }
+
+    /* 2쪽부터: 내용 슬라이드 */
+    .content {
+      padding: 4cqw 5cqw 8cqw;
+    }
+
+    .content h2 {
+      margin: 0 0 2.4cqw;
+      padding-bottom: 1.2cqw;
+      font-size: 3cqw;
+      color: #1d2b44;
+      border-bottom: 3px solid #2f4b7c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.6cqw;
+      line-height: 1.45;
+    }
+
+    th,
+    td {
+      border: 1px solid #c5ccd8;
+      padding: 0.9cqw 1.4cqw;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      width: 24%;
+      background: #2f4b7c;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) td {
+      background: #f2f5fa;
+    }
+
+    /* 인쇄할 때는 한 장에 슬라이드 하나씩 */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .slide {
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1쪽: 표지 -->
+  <section class="slide cover">
+    <span class="tag">기획서</span>
+    <h1>Gil's 도전 보드</h1>
+    <p class="meta">작성일 · 2026년 12월 23일</p>
+    <div class="slide-foot">
+      <span>Gil's 도전 보드 기획서</span>
+      <span>1</span>
+    </div>
+  </section>
+
+  <!-- 2쪽: 1. 나에 대해 -->
+  <section class="slide content">
+    <h2>1. 나에 대해</h2>
+    <table>
+      <tr>
+        <th>좋아하는 것</th>
+        <td>손글씨 폰트 구경, 고양이 사진 찍기</td>
+      </tr>
+      <tr>
+        <th>해 보고 싶은 일</th>
+        <td>90년대 댄스, 악기 배우기, 운동</td>
+      </tr>
+      <tr>
+        <th>보여주고 싶은 나</th>
+        <td>적극적이고 활동적인 모습</td>
+      </tr>
+      <tr>
+        <th>넣어 보고 싶은 기능</th>
+        <td>좋아하는 것 보여주기, 해 보고 싶은 것 보여주기, 완전히 새로운 것 추천받기</td>
+      </tr>
+      <tr>
+        <th>닮고 싶은 사이트</th>
+        <td>Pinterest</td>
+      </tr>
+      <tr>
+        <th>고른 방향</th>
+        <td>방향 1 "도전 보드": 좋아하는 것과 해 보고 싶은 일을 코르크 게시판에 카드로 붙여 두고, 버튼으로 새로운 도전을 추천받는 사이트</td>
+      </tr>
+    </table>
+    <div class="slide-foot">
+      <span>Gil's 도전 보드 기획서</span>
+      <span>2</span>
+    </div>
+  </section>
+
+  <!-- 3쪽: 2. 참조할 사이트 -->
+  <section class="slide content">
+    <h2>2. 참조할 사이트</h2>
+    <table>
+      <tr>
+        <th>Pinterest</th>
+        <td>pinterest.com · 사진 카드가 빽빽하게 모인 화면. 나중에 고양이 사진을 모아 보여줄 때 참고</td>
+      </tr>
+    </table>
+    <div class="slide-foot">
+      <span>Gil's 도전 보드 기획서</span>
+      <span>3</span>
+    </div>
+  </section>
+</body>
+</html>
